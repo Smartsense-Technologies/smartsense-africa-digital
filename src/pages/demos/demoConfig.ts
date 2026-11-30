@@ -27,6 +27,9 @@ export type DemoConfig = {
   tagline?: string;
   // When true, no redirect or launch happens; a maintenance notice is shown instead.
   maintenanceMode?: boolean;
+  // Optional subheading and demo notice for generic layouts.
+  subheading?: string;
+  notice?: string;
   // Optional demo-only disclaimer lines; when set, the full-length avatar layout is used.
   disclaimer?: string[];
   avatar?: { src: string; alt: string };
@@ -189,5 +192,26 @@ export const DEMOS: Record<string, DemoConfig> = {
       attribution: "Prepared for Yellow Dot by SmartSense Technologies.",
       disclaimer: "Demonstration only. This experience showcases potential enhancements to the Trivia Max service.",
     },
+  },
+  "national-leadership": {
+    eyebrow: "Interactive Experience Preview",
+    heading: "National Leadership Experience",
+    subheading: "Airboard + Visual Agent",
+    pageTitle: "National Leadership Experience — Airboard + Visual Agent | SmartSense Technologies",
+    metaDescription:
+      "An interactive preview combining Airboard and Visual Agent technology, presented by SmartSense Technologies.",
+    recipient: "National Leadership",
+    experience: "Experience",
+    supporting: "Presented by SmartSense Technologies.",
+    explanation:
+      "A demonstration of how immersive visual content and conversational AI can work together to enable interactive public communication.",
+    desktopIntro:
+      "A demonstration of how immersive visual content and conversational AI can work together to enable interactive public communication.",
+    notice: "For demonstration purposes only. This experience does not imply official endorsement or affiliation.",
+    scanPrompt: "Scan with your mobile phone to launch the experience.",
+    // Destination for /demo/national-leadership — independent of PCC; edit here only.
+    destinationUrl: "https://c.flamapp.com/e?o=m8o3zj",
+    publicUrl: "https://smartsense.africa/demo/national-leadership",
+    redirectDelayMs: 3000,
   },
 };

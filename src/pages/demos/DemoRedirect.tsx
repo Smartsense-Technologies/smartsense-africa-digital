@@ -75,6 +75,8 @@ export default function DemoRedirect() {
             <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
               {demo.heading ?? (<>{demo.recipient}<br />{demo.experience}</>)}
             </h1>
+            {demo.subheading && <p className="mt-2 text-lg font-semibold text-cyan">{demo.subheading}</p>}
+            {demo.subheading && <p className="mt-3 text-base text-white/80">{demo.explanation}</p>}
             {demo.attribution ? (
               <div className="mt-5 flex items-center gap-4">
                 {portraitImg("w-28 shrink-0 sm:w-32")}
@@ -86,6 +88,7 @@ export default function DemoRedirect() {
             ) : (
               <p className="mt-4 text-base font-medium text-white/90">{demo.supporting}</p>
             )}
+            {demo.notice && <p className="mt-4 rounded-lg border border-white/15 bg-white/5 p-3 text-sm text-white/85" role="note">{demo.notice}</p>}
             {demo.maintenanceMode ? maintenanceNotice("mt-5 text-left") : (
             <>
             <div className={demo.attribution ? "mt-5 rounded-xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm" : "mt-8 rounded-xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm"}>
@@ -142,6 +145,7 @@ export default function DemoRedirect() {
             <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               {demo.heading ?? (<>{demo.recipient}<br />{demo.experience}</>)}
             </h1>
+            {demo.subheading && <p className="mt-3 text-xl font-semibold text-cyan md:text-2xl">{demo.subheading}</p>}
             <p className="mt-4 max-w-2xl text-base text-white/80 md:text-lg">{demo.desktopIntro}</p>
             <p className="mt-8 text-lg font-semibold md:text-xl">
               {demo.scanPrompt ?? "Scan with your mobile phone to launch the experience"}
@@ -162,6 +166,7 @@ export default function DemoRedirect() {
             <p className="mt-8 text-xs font-semibold uppercase tracking-[0.15em] text-white/60">
               {demo.tagline ?? demo.supporting}
             </p>
+            {demo.notice && <p className="mt-3 max-w-xl text-sm text-white/80" role="note">{demo.notice}</p>}
           </div>
         )}
       </section>
