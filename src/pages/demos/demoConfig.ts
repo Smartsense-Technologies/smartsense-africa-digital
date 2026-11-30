@@ -30,6 +30,14 @@ export type DemoConfig = {
   // Optional demo-only disclaimer lines; when set, the full-length avatar layout is used.
   disclaimer?: string[];
   avatar?: { src: string; alt: string };
+  // Optional branded showcase layout (light page with themed accents and artwork).
+  showcase?: {
+    theme: "black-gold" | "festive";
+    subheading: string;
+    artwork: { src: string; alt: string; width: number; height: number };
+    attribution: string;
+    disclaimer: string;
+  };
 };
 
 export const DEMOS: Record<string, DemoConfig> = {
@@ -137,5 +145,49 @@ export const DEMOS: Record<string, DemoConfig> = {
     ],
     avatar: { src: "/assets/images/political-scan-and-win-avatar.png", alt: "Demo avatar persona used in the Political Scan and Win demonstration" },
     redirectDelayMs: 3500,
+  },
+  "trivia-max-new-player": {
+    eyebrow: "Interactive Experience Preview",
+    heading: "Trivia Max",
+    pageTitle: "Trivia Max — New Player Experience | SmartSense Technologies",
+    recipient: "Yellow Dot",
+    experience: "New Player Experience",
+    supporting: "Discover how interactive content can bring the Trivia Max introduction and new player journey to life.",
+    explanation: "",
+    // Destination for /demo/trivia-max-new-player (independent of all other demos)
+    destinationUrl: "https://c.flamapp.com/e?o=oih49x",
+    publicUrl: "https://smartsense.africa/demo/trivia-max-new-player",
+    desktopIntro: "Discover how interactive content can bring the Trivia Max introduction and new player journey to life.",
+    metaDescription: "Trivia Max New Player Experience demonstration prepared for Yellow Dot by SmartSense Technologies.",
+    redirectDelayMs: 3000,
+    showcase: {
+      theme: "black-gold",
+      subheading: "New Player Experience",
+      artwork: { src: "/assets/images/trivia-max-new-player.jpg", alt: "Trivia Max host in black and gold greeting new players with a HELLO! graphic", width: 540, height: 1124 },
+      attribution: "Prepared for Yellow Dot by SmartSense Technologies.",
+      disclaimer: "Demonstration only. This experience showcases potential enhancements to the Trivia Max service.",
+    },
+  },
+  "trivia-max-christmas-challenge": {
+    eyebrow: "Interactive Experience Preview",
+    heading: "Trivia Max",
+    pageTitle: "Trivia Max — Christmas Challenge | SmartSense Technologies",
+    recipient: "Yellow Dot",
+    experience: "Christmas Challenge",
+    supporting: "Discover how interactive content can bring festive promotions, player engagement and seasonal rewards to life.",
+    explanation: "",
+    // Destination for /demo/trivia-max-christmas-challenge (independent of all other demos)
+    destinationUrl: "https://c.flamapp.com/e?o=tzffc7",
+    publicUrl: "https://smartsense.africa/demo/trivia-max-christmas-challenge",
+    desktopIntro: "Discover how interactive content can bring festive promotions, player engagement and seasonal rewards to life.",
+    metaDescription: "Trivia Max Christmas Challenge demonstration prepared for Yellow Dot by SmartSense Technologies.",
+    redirectDelayMs: 3000,
+    showcase: {
+      theme: "festive",
+      subheading: "Christmas Challenge",
+      artwork: { src: "/assets/images/trivia-max-christmas-challenge.jpg", alt: "Trivia Max host in green traditional attire with festive Christmas messaging", width: 540, height: 1124 },
+      attribution: "Prepared for Yellow Dot by SmartSense Technologies.",
+      disclaimer: "Demonstration only. This experience showcases potential enhancements to the Trivia Max service.",
+    },
   },
 };
