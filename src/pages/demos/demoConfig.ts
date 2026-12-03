@@ -41,6 +41,19 @@ export type DemoConfig = {
     attribution: string;
     disclaimer: string;
   };
+  // Optional conversational-agent layout (explicit launch, no auto redirect on any device).
+  agent?: {
+    kind: "visual" | "voice";
+    personName: string;
+    personRole: string;
+    photo: { src: string; alt: string };
+    topic?: string;
+    contextNote?: string;
+    instruction?: string;
+    starters?: string[];
+    disclaimers: string[];
+    attribution: string;
+  };
 };
 
 export const DEMOS: Record<string, DemoConfig> = {
@@ -213,5 +226,68 @@ export const DEMOS: Record<string, DemoConfig> = {
     destinationUrl: "https://c.flamapp.com/e?o=m8o3zj",
     publicUrl: "https://smartsense.africa/demo/national-leadership",
     redirectDelayMs: 3000,
+  },
+  "finance-visual-agent": {
+    eyebrow: "AI-Powered Citizen Engagement | Experience Preview",
+    heading: "Minister of Finance",
+    subheading: "AI Visual Agent",
+    pageTitle: "Minister of Finance — AI Visual Agent Demonstration | SmartSense Technologies",
+    metaDescription: "A SmartSense Technologies AI Visual Agent technology demonstration for government communication and citizen engagement. Not an official government service.",
+    recipient: "Minister of Finance",
+    experience: "AI Visual Agent",
+    supporting: "",
+    explanation: "",
+    desktopIntro: "",
+    launchLabel: "Launch Visual Agent",
+    // Destination for /demo/finance-visual-agent — independent of all other demos; edit here only.
+    destinationUrl: "https://personas.flamapp.ai/v2?avatar_id=aa091ca5-e128-459a-a0f6-eb95b78d9400&project_id=6aeb2df54a8d6ba60512019a&client_key=ak_q8d5mxri80aados&agent_name=Minister%27s%20Digital%20Rep",
+    publicUrl: "https://smartsense.africa/demo/finance-visual-agent",
+    agent: {
+      kind: "visual",
+      personName: "Professor Taiwo Oyedele",
+      personRole: "Minister of Finance and Coordinating Minister of the Economy",
+      photo: { src: "/assets/images/taiwo-oyedele.jpg", alt: "Professor Taiwo Oyedele, Minister of Finance and Coordinating Minister of the Economy" },
+      topic: "Fuel Prices and the Subsidy Question",
+      contextNote: "Explore how an AI-powered Visual Agent can make complex government policies more accessible through face-to-face conversational interaction.",
+      instruction: "This demonstration draws on information from the Ministry of Finance press briefing of 8 October 2026.",
+      starters: [
+        "What factors are driving fuel prices in Nigeria?",
+        "What reasons did the briefing give for caution over restoring fuel subsidies?",
+        "What would reinstating fuel subsidies cost?",
+        "What measures has the government outlined to moderate fuel costs?",
+        "How would the proposed fuel price modulation mechanism work?",
+      ],
+      disclaimers: [
+        "Demonstration only. This experience uses an AI-generated representation of Professor Taiwo Oyedele. You are interacting with artificial intelligence, not the Minister himself. This is not an official government communication channel and does not imply official endorsement.",
+        "Responses are based on demonstration knowledge materials, including the Ministry of Finance press briefing of 8 October 2026, and may not reflect subsequent policy developments.",
+      ],
+      attribution: "An AI interactive experience demonstration by SmartSense Technologies.",
+    },
+  },
+  "finance-voice-agent": {
+    eyebrow: "AI-Powered Citizen Engagement | Experience Preview",
+    heading: "Minister of Finance",
+    subheading: "AI Voice Agent",
+    pageTitle: "Minister of Finance — AI Voice Agent Demonstration | SmartSense Technologies",
+    metaDescription: "A SmartSense Technologies AI Voice Agent technology demonstration for government communication and citizen engagement. Not an official government service.",
+    recipient: "Minister of Finance",
+    experience: "AI Voice Agent",
+    supporting: "",
+    explanation: "",
+    desktopIntro: "",
+    launchLabel: "Launch Voice Agent",
+    // Destination for /demo/finance-voice-agent — independent of all other demos; edit here only.
+    destinationUrl: "https://app.talk.flamapp.ai/share?project_id=6aeb2df54a8d6ba60512019a&client_key=ak_q8d5mxri80aados",
+    publicUrl: "https://smartsense.africa/demo/finance-voice-agent",
+    agent: {
+      kind: "voice",
+      personName: "Professor Taiwo Oyedele",
+      personRole: "Minister of Finance and Coordinating Minister of the Economy",
+      photo: { src: "/assets/images/taiwo-oyedele.jpg", alt: "Professor Taiwo Oyedele, Minister of Finance and Coordinating Minister of the Economy" },
+      contextNote: "Explore how AI-powered voice technology can make government information more accessible through natural, conversational interaction.",
+      instruction: "Speak directly with the AI Voice Agent using your device's microphone.",
+      disclaimers: ["Demonstration only. This experience uses an AI-generated representation of Professor Taiwo Oyedele. You are interacting with artificial intelligence, not the Minister himself. This is not an official government communication channel and does not imply official endorsement."],
+      attribution: "An AI interactive experience demonstration by SmartSense Technologies.",
+    },
   },
 };

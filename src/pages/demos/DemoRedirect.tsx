@@ -6,6 +6,7 @@ import NotFound from "../NotFound";
 import { DEMOS, type DemoConfig } from "./demoConfig";
 import { isPhone } from "./isPhone";
 import ShowcaseDemo from "./ShowcaseDemo";
+import AgentDemo from "./AgentDemo";
 
 const REDIRECT_DELAY_MS = 1200;
 
@@ -16,13 +17,14 @@ export default function DemoRedirect() {
   const [phone] = useState(() => isPhone());
 
   useEffect(() => {
-    if (!demo || !phone || demo.maintenanceMode || demo.showcase) return;
+    if (!demo || !phone || demo.maintenanceMode || demo.showcase || demo.agent) return;
     const t = window.setTimeout(() => window.location.replace(demo.destinationUrl), demo.redirectDelayMs ?? REDIRECT_DELAY_MS);
     return () => window.clearTimeout(t);
   }, [demo, phone]);
 
   if (!demo) return <NotFound />;
   if (demo.showcase) return <ShowcaseDemo demo={demo} phone={phone} />;
+  if (demo.agent) return <AgentDemo demo={demo} />;
 
   const attributionBlock = demo.attribution ? (
     <div className="mt-5">
