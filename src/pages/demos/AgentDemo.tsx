@@ -141,6 +141,9 @@ export default function AgentDemo({ demo }: { demo: DemoConfig }) {
           <div className="mt-4">{launchBlock}</div>
           {starters && <div className="mt-5">{starters}</div>}
           <p className="mt-5 text-xs font-semibold text-primary/70">{a.attribution}</p>
+          {a.technologyAttribution && (
+            <p className="mt-1 text-[11px] font-medium text-muted-foreground">{a.technologyAttribution}</p>
+          )}
         </div>
         {/* Desktop / tablet */}
         <div className="mx-auto hidden max-w-6xl gap-12 container-px py-12 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -165,6 +168,9 @@ export default function AgentDemo({ demo }: { demo: DemoConfig }) {
               </div>
             </div>
             <p className="mt-6 text-xs font-semibold text-primary/70">{a.attribution}</p>
+            {a.technologyAttribution && (
+              <p className="mt-1 text-[11px] font-medium text-muted-foreground">{a.technologyAttribution}</p>
+            )}
           </div>
         </div>
       </section>

@@ -53,6 +53,8 @@ export type DemoConfig = {
     starters?: string[];
     disclaimers: string[];
     attribution: string;
+    // Optional secondary technology-provider line shown beneath the SmartSense attribution.
+    technologyAttribution?: string;
   };
 };
 
@@ -262,6 +264,7 @@ export const DEMOS: Record<string, DemoConfig> = {
         "Responses are based on demonstration knowledge materials, including the Ministry of Finance press briefing of 8 October 2026, and may not reflect subsequent policy developments.",
       ],
       attribution: "An AI interactive experience demonstration by SmartSense Technologies.",
+      technologyAttribution: "Powered by Flam",
     },
   },
   "finance-voice-agent": {
@@ -288,6 +291,7 @@ export const DEMOS: Record<string, DemoConfig> = {
       instruction: "Speak directly with the AI Voice Agent using your device's microphone.",
       disclaimers: ["Demonstration only. This experience uses an AI-generated representation of Professor Taiwo Oyedele. You are interacting with artificial intelligence, not the Minister himself. This is not an official government communication channel and does not imply official endorsement."],
       attribution: "An AI interactive experience demonstration by SmartSense Technologies.",
+      technologyAttribution: "Powered by Flam",
     },
   },
 };
