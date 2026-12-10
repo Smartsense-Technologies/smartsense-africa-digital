@@ -56,7 +56,25 @@ export type DemoConfig = {
     // Optional secondary technology-provider line shown beneath the SmartSense attribution.
     technologyAttribution?: string;
   };
+  // Optional bilingual language-testing layout (explicit launch in a new tab, no auto redirect, no QR).
+  languageTest?: {
+    languageCode: string;
+    tagline: Bilingual;
+    intro: Bilingual;
+    disclosure: Bilingual;
+    launch: Bilingual;
+    microphoneNote: string;
+    feedback: { heading: Bilingual; instructions: Bilingual; guidanceLabel: string; guidance: string[] };
+    privacyReminder: string;
+    attribution: string;
+    technologyAttribution: string;
+  };
+  // When set, the build also writes a static copy of the page with its own title, description and
+  // preview image, so link previews (e.g. WhatsApp) show this page's details instead of the site's.
+  linkPreview?: { image: string };
 };
+
+type Bilingual = { local: string; english: string };
 
 export const DEMOS: Record<string, DemoConfig> = {
   "enugu-state-airboard": {
@@ -291,6 +309,54 @@ export const DEMOS: Record<string, DemoConfig> = {
       instruction: "Speak directly with the AI Voice Agent using your device's microphone.",
       disclaimers: ["Demonstration only. This experience uses an AI-generated representation of Professor Taiwo Oyedele. You are interacting with artificial intelligence, not the Minister himself. This is not an official government communication channel and does not imply official endorsement."],
       attribution: "An AI interactive experience demonstration by SmartSense Technologies.",
+      technologyAttribution: "Powered by Flam",
+    },
+  },
+  "hausa-voice-agent": {
+    eyebrow: "AI Language Testing",
+    heading: "Hausa Voice Agent",
+    pageTitle: "Hausa Voice Agent | SmartSense Technologies",
+    metaDescription: "Help SmartSense test the quality of AI-powered conversational interaction in Hausa.",
+    recipient: "Hausa Voice Agent",
+    experience: "AI Language Testing",
+    supporting: "",
+    explanation: "",
+    desktopIntro: "",
+    // Destination for /demo/hausa-voice-agent — independent of all other demos; edit here only.
+    destinationUrl: "https://smartsense-hausa-voice-project.vercel.app/",
+    publicUrl: "https://smartsense.africa/demo/hausa-voice-agent",
+    linkPreview: { image: "https://smartsense.africa/smartsense-atomic-icon.png" },
+    languageTest: {
+      languageCode: "ha",
+      tagline: {
+        local: "Gwada tattaunawa da AI cikin harshen Hausa.",
+        english: "Try having a conversation with AI in Hausa.",
+      },
+      intro: {
+        local: "Muna gwada yadda AI ke fahimta da magana da harshen Hausa. Da fatan za ka yi magana cikin Hausa kamar yadda ka saba.",
+        english: "We are testing how well AI understands and speaks Hausa. Please speak naturally, as you would in an everyday conversation.",
+      },
+      disclosure: {
+        local: "Wannan gwaji ne na harshen Hausa ta amfani da AI da ke kwaikwayon muryar Ministan Kuɗi, Farfesa Taiwo Oyedele. Za ka yi magana da AI ne, ba Ministan da kansa ba. Manufar ita ce a tantance yadda AI ke fahimta da magana da Hausa. Wannan ba hanyar sadarwa ce ta gwamnati ba.",
+        english: "This is an AI language-testing demonstration using a simulated voice of the Minister of Finance, Professor Taiwo Oyedele. You will be interacting with AI, not the Minister himself. The purpose is to assess Hausa language interaction. This is not an official government communication channel.",
+      },
+      launch: { local: "Fara Tattaunawa", english: "Start Conversation" },
+      microphoneNote: "Your browser may ask for permission to use your microphone so you can speak with the AI.",
+      feedback: {
+        heading: { local: "Ra’ayinka yana da muhimmanci.", english: "Your feedback matters." },
+        instructions: {
+          local: "Bayan ka gama tattaunawa, koma WhatsApp ka aika saƙon murya ga wanda ya turo maka wannan hanyar haɗin.",
+          english: "After your conversation, return to WhatsApp and send a short voice note to the person who shared this link with you.",
+        },
+        guidanceLabel: "In your voice note, tell us",
+        guidance: [
+          "How natural the Hausa sounded.",
+          "How well the AI understood and responded.",
+          "Anything the AI got wrong or could improve.",
+        ],
+      },
+      privacyReminder: "Please do not share sensitive personal information during the AI conversation.",
+      attribution: "An AI language-testing experience by SmartSense Technologies.",
       technologyAttribution: "Powered by Flam",
     },
   },
