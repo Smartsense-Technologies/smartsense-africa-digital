@@ -61,17 +61,22 @@ export type DemoConfig = {
     languageCode: string;
     tagline: Bilingual;
     intro: Bilingual;
+    // Paragraphs are separated by a blank line ("\n\n").
     disclosure: Bilingual;
     launch: Bilingual;
+    // Optional suggestions shown below the launch button.
+    topics?: { heading: Bilingual; items: Bilingual[] };
+    switchingNote?: Bilingual;
     microphoneNote: string;
-    feedback: { heading: Bilingual; instructions: Bilingual; guidanceLabel: string; guidance: string[] };
+    feedback: { heading: Bilingual; instructions: Bilingual; guidanceLabel: string; guidance: { local?: string; english: string }[] };
     privacyReminder: string;
     attribution: string;
     technologyAttribution: string;
   };
   // When set, the build also writes a static copy of the page with its own title, description and
   // preview image, so link previews (e.g. WhatsApp) show this page's details instead of the site's.
-  linkPreview?: { image: string };
+  // Set to get a static page with this demo's own title and description. Leave `image` out for a text-only preview.
+  linkPreview?: { image?: string };
 };
 
 type Bilingual = { local: string; english: string };
@@ -323,9 +328,10 @@ export const DEMOS: Record<string, DemoConfig> = {
     explanation: "",
     desktopIntro: "",
     // Destination for /demo/hausa-voice-agent — independent of all other demos; edit here only.
-    destinationUrl: "https://smartsense-hausa-voice-project.vercel.app/",
+    destinationUrl: "https://smartsense-hausa-voice-project.vercel.app/?name=Dr%20Seyi",
     publicUrl: "https://smartsense.africa/demo/hausa-voice-agent",
-    linkPreview: { image: "https://smartsense.africa/smartsense-atomic-icon.png" },
+    // Text-only link preview: no image, so WhatsApp shows a compact title and description.
+    linkPreview: {},
     languageTest: {
       languageCode: "ha",
       tagline: {
@@ -337,11 +343,24 @@ export const DEMOS: Record<string, DemoConfig> = {
         english: "We are testing how well AI understands and speaks Hausa. Please speak naturally, as you would in an everyday conversation.",
       },
       disclosure: {
-        local: "Wannan gwaji ne na harshen Hausa ta amfani da AI da ke kwaikwayon muryar Ministan Kuɗi, Farfesa Taiwo Oyedele. Za ka yi magana da AI ne, ba Ministan da kansa ba. Manufar ita ce a tantance yadda AI ke fahimta da magana da Hausa. Wannan ba hanyar sadarwa ce ta gwamnati ba.",
-        english: "This is an AI language-testing demonstration using a simulated voice of the Minister of Finance, Professor Taiwo Oyedele. You will be interacting with AI, not the Minister himself. The purpose is to assess Hausa language interaction. This is not an official government communication channel.",
+        local: "Wannan manhajar AI tana amfani da muryar Dr. Seyi da aka kwaikwaya ta hanyar fasahar AI, da bayanai daga taron manema labarai na Ma'aikatar Kuɗi kan farashin man fetur da tallafin man fetur.\n\nAI na iya ambaton Ma'aikatar Kuɗi yayin tattaunawa, amma wannan ba hanyar sadarwa ce ta gwamnati ba. Manufar wannan gwaji ita ce a tantance yadda AI ke fahimtar harshe da gudanar da tattaunawa.",
+        english: "This AI Voice Agent uses Dr. Seyi's digital voice and sample knowledge materials from a Ministry of Finance briefing on fuel prices and subsidies.\n\nThe agent may refer to the Ministry of Finance during the conversation, but this is not an official government communication channel. The purpose of this exercise is to assess the AI's language and conversational capabilities.",
       },
       launch: { local: "Fara Tattaunawa", english: "Start Conversation" },
       microphoneNote: "Your browser may ask for permission to use your microphone so you can speak with the AI.",
+      topics: {
+        heading: { local: "Abubuwan da za a iya tattaunawa a kai", english: "Suggested conversation topics" },
+        items: [
+          { local: "Me ya sa farashin man fetur ya ƙaru?", english: "Why have fuel prices increased?" },
+          { local: "Menene tallafin man fetur?", english: "What is fuel subsidy?" },
+          { local: "Nawa ne kuɗin da za a kashe idan aka dawo da tallafin man fetur?", english: "What would it cost to reinstate fuel subsidy?" },
+          { local: "Menene CNG, kuma ta yaya ake amfani da shi?", english: "What is CNG and how does it work?" },
+        ],
+      },
+      switchingNote: {
+        local: "A yayin tattaunawar, ana iya gwada sauyawa tsakanin Hausa da Turanci don ganin yadda AI ke amsawa.",
+        english: "During your conversation, try switching between Hausa and English to see how the AI responds.",
+      },
       feedback: {
         heading: { local: "Ra’ayinka yana da muhimmanci.", english: "Your feedback matters." },
         instructions: {
@@ -350,9 +369,10 @@ export const DEMOS: Record<string, DemoConfig> = {
         },
         guidanceLabel: "In your voice note, tell us",
         guidance: [
-          "How natural the Hausa sounded.",
-          "How well the AI understood and responded.",
-          "Anything the AI got wrong or could improve.",
+          { english: "Naturalness, pronunciation and accent of the Hausa spoken by the AI." },
+          { english: "How well the AI understood questions and responded." },
+          { local: "Yadda AI ta iya sauyawa tsakanin Hausa da Turanci yayin tattaunawa.", english: "How well the AI handled switching between Hausa and English." },
+          { english: "Anything the AI got wrong or could improve." },
         ],
       },
       privacyReminder: "Please do not share sensitive personal information during the AI conversation.",

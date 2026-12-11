@@ -29,7 +29,7 @@ export default function LanguageTestDemo({ demo }: { demo: DemoConfig }) {
       <PageMeta title={demo.pageTitle!} description={demo.metaDescription} ogTitle={demo.pageTitle} ogDescription={demo.metaDescription} robots="noindex, nofollow" />
       <section className="relative bg-gradient-to-b from-slate-50 to-white">
         <div className="h-1 w-full bg-gradient-to-r from-primary to-cyan" aria-hidden="true" />
-        <div className="mx-auto grid max-w-md gap-6 container-px py-6 md:max-w-5xl md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:py-14">
+        <div className="mx-auto grid max-w-md gap-6 container-px py-4 md:max-w-5xl md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:py-12">
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -41,15 +41,15 @@ export default function LanguageTestDemo({ demo }: { demo: DemoConfig }) {
             <p lang={lang} className="mt-2 text-xl font-semibold leading-snug text-primary md:text-2xl">{t.tagline.local}</p>
             <p className="mt-0.5 text-sm text-muted-foreground md:text-base">{t.tagline.english}</p>
 
-            <p lang={lang} className="mt-4 text-base font-medium leading-relaxed text-primary/90">{t.intro.local}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t.intro.english}</p>
+            <p lang={lang} className="mt-3 text-base font-medium leading-snug text-primary/90 md:leading-relaxed">{t.intro.local}</p>
+            <p className="mt-1 text-sm leading-snug text-muted-foreground md:leading-relaxed">{t.intro.english}</p>
 
-            <div className="mt-5 rounded-xl border-l-4 border-cyan bg-amber-50 p-4 text-primary" role="note">
-              <p lang={lang} className="text-sm font-medium leading-relaxed">{t.disclosure.local}</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-primary/80">{t.disclosure.english}</p>
+            <div className="mt-4 rounded-xl border-l-4 border-cyan bg-amber-50 px-4 py-3 text-primary" role="note">
+              <p lang={lang} className="whitespace-pre-line text-sm font-medium leading-snug md:leading-relaxed">{t.disclosure.local}</p>
+              <p className="mt-2 whitespace-pre-line text-[13px] leading-snug text-primary/80 md:leading-relaxed">{t.disclosure.english}</p>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-4">
               <a
                 href={demo.destinationUrl}
                 target="_blank"
@@ -64,6 +64,30 @@ export default function LanguageTestDemo({ demo }: { demo: DemoConfig }) {
               </a>
               <p className="mt-3 text-xs text-muted-foreground">{t.microphoneNote}</p>
             </div>
+
+            {t.topics && (
+              <div className="mt-6 border-t border-primary/10 pt-5">
+                <h2 lang={lang} className="text-base font-bold text-primary">{t.topics.heading.local}</h2>
+                <p className="text-sm text-muted-foreground">{t.topics.heading.english}</p>
+                <ul className="mt-3 space-y-2">
+                  {t.topics.items.map((q) => (
+                    <li key={q.english} className="flex gap-2">
+                      <span className="text-cyan" aria-hidden="true">•</span>
+                      <span>
+                        <span lang={lang} className="block text-sm font-medium leading-snug text-primary/90">{q.local}</span>
+                        <span className="block text-[13px] leading-snug text-muted-foreground">{q.english}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {t.switchingNote && (
+              <div className="mt-4">
+                <p lang={lang} className="text-sm font-medium leading-relaxed text-primary/90">{t.switchingNote.local}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{t.switchingNote.english}</p>
+              </div>
+            )}
           </div>
 
           <div>
@@ -75,7 +99,13 @@ export default function LanguageTestDemo({ demo }: { demo: DemoConfig }) {
               <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] text-cyan">{t.feedback.guidanceLabel}</p>
               <ul className="mt-2 space-y-1.5 text-sm text-primary/80">
                 {t.feedback.guidance.map((g) => (
-                  <li key={g} className="flex gap-2"><span className="text-cyan" aria-hidden="true">•</span>{g}</li>
+                  <li key={g.english} className="flex gap-2">
+                    <span className="text-cyan" aria-hidden="true">•</span>
+                    <span>
+                      {g.local && <span lang={lang} className="block font-medium text-primary/90">{g.local}</span>}
+                      <span className="block">{g.english}</span>
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>

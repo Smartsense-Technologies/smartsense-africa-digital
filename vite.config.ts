@@ -21,7 +21,10 @@ function demoLinkPreviews(): Plugin {
         if (!demo.linkPreview || !demo.pageTitle || !demo.metaDescription) continue;
         const title = esc(demo.pageTitle);
         const description = esc(demo.metaDescription);
+        const image = demo.linkPreview.image;
         const html = base
+          // Never inherit a sharing image from the main page; one is added below only if this demo sets it.
+          .replace(/[ \t]*<meta (?:property|name)="(?:og:image|twitter:image)[^"]*"[^>]*>\r?\n?/g, "")
           .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
           .replace(/(<meta name="description" content=")[^"]*"/, `$1${description}"`)
           .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
@@ -29,7 +32,7 @@ function demoLinkPreviews(): Plugin {
           .replace(/(<meta name="twitter:card" content=")[^"]*"/, `$1summary"`)
           .replace(
             "</head>",
-            `  <meta name="robots" content="noindex, nofollow" />\n    <meta property="og:url" content="${esc(demo.publicUrl)}" />\n    <meta property="og:image" content="${esc(demo.linkPreview.image)}" />\n  </head>`,
+            `  <meta name="robots" content="noindex, nofollow" />\n    <meta property="og:url" content="${esc(demo.publicUrl)}" />\n${image ? `    <meta property="og:image" content="${esc(image)}" />\n` : ""}    <link rel="canonical" href="${esc(demo.publicUrl)}" />\n  </head>`,
           );
         mkdirSync(resolve("dist/demo"), { recursive: true });
         writeFileSync(resolve(`dist/demo/${slug}.html`), html);
